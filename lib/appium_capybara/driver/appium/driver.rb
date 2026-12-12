@@ -72,7 +72,7 @@ module Appium::Capybara
       window = appium_driver.window_rect
       swipe(
         start_x: window.width / 2,
-        start_y: window.height / 10,
+        start_y: window.height / 4,
         end_x: window.width / 2,
         end_y: window.height * 8 / 10
       )
@@ -127,8 +127,7 @@ module Appium::Capybara
       action_builder
         .move_to_location(start_x, start_y)
         .pointer_down(:left)
-        .pause(device: input, duration: duration / 1000)
-        .move_to_location(end_x, end_y)
+        .move_to_location(end_x, end_y, duration: duration / 1000.0)
         .pause(device: input, duration: 1)
         .release
         .perform
