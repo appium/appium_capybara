@@ -14,9 +14,8 @@ describe 'UICatalog smoke test' do
 
     # Call appium driver's methods
     Capybara.current_session.driver.appium_driver.find_element(:name, 'Buttons').click
-    capy_driver.appium_driver.wait do
-      capy_driver.find_custom(:class_name, 'XCUIElementTypeButton').any? { |button| button.name == 'X Button' }
-    end
+    Capybara.current_session.find(:name, 'X Button')
+    expect(capy_driver.find_custom(:class_name, 'XCUIElementTypeButton').size).to eq(8)
 
     # Get Appium::Capybara::Node elements
     expect(capy_driver.find_custom(:name, 'X Button')[0].name).to eq('X Button')
