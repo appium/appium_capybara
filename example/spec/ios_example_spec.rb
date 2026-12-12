@@ -40,9 +40,9 @@ describe 'UICatalog smoke test' do
 
     capy_driver.appium_driver.back
     capy_driver.scroll_down
-    expect(Capybara.current_session).to have_selector(:name, 'Text Fields', visible: true)
+    expect(Capybara.current_session.has_selector?(:name, 'Text Fields', visible: true)).to be true
 
     capy_driver.scroll_up
-    expect(Capybara.current_session).to have_selector(:name, 'Buttons', visible: true)
+    expect(Capybara.current_session.has_selector?(:name, 'Buttons', visible: true)).to be true
   end
 end
