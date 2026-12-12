@@ -119,6 +119,12 @@ capy_driver.scroll_down
 capy_driver.scroll_up
 capy_driver.rotate(:landscape) # or :portrait
 
+# Find the first visible match, swiping only when needed.
+# Defaults to :down and at most 10 swipes. Raises Capybara::ElementNotFound
+# if the target is still missing. Use max_scrolls: 0 to check the current view.
+button = capy_driver.scroll_to_element(:name, 'Buttons', direction: :up, max_scrolls: 5)
+button.click
+
 # Save screenshots and handle alerts
 capy_driver.save_screenshot('screen.png')
 capy_driver.accept_modal(:alert)

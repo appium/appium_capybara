@@ -89,6 +89,31 @@ module Appium::Capybara
       )
     end
 
+    # Return the first visible matching node, scrolling up or down as needed.
+    def scroll_to_element(finder, locator, direction: :down, max_scrolls: 10)
+      raise ArgumentError, 'direction must be :up or :down' unless [:up, :down].include?(direction)
+      unless max_scrolls.is_a?(Integer) && max_scrolls >= 0
+        raise ArgumentError, 'max_scrolls must be a non-negative integer'
+      end
+
+      0.upto(max_scrolls) do |count|
+        node = find_custom(finder, locator).find do |candidate|
+          begin
+            candidate.visible?
+          rescue Selenium::WebDriver::Error::StaleElementReferenceError
+            false
+          end
+        end
+        return node if node
+        break if count == max_scrolls
+
+        direction == :down ? scroll_down : scroll_up
+      end
+
+      raise ::Capybara::ElementNotFound,
+            "No visible element matching #{finder} #{locator.inspect} after #{max_scrolls} scrolls #{direction}"
+    end
+
     # new
     def swipe(opts)
       start_x = opts.fetch :start_x, 0

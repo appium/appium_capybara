@@ -25,12 +25,13 @@ describe 'UICatalog smoke test' do
 
     Capybara.current_session.driver.appium_driver.back
 
-    capy_driver.scroll_down
-    expect(Capybara.current_session.has_selector?(:name, 'Text Fields', visible: true)).to be true
+    expect(capy_driver.scroll_to_element(:name, 'Text Fields').visible?).to be true
+    expect(capy_driver.scroll_to_element(:name, 'Buttons', direction: :up).visible?).to be true
+    expect(capy_driver.scroll_to_element(:name, 'Buttons', max_scrolls: 0).name).to eq('Buttons')
+    expect { capy_driver.scroll_to_element(:name, 'Missing catalog item', max_scrolls: 1) }
+      .to raise_error(Capybara::ElementNotFound)
 
-    capy_driver.scroll_up
-    expect(Capybara.current_session.has_selector?(:name, 'Buttons', visible: true)).to be true
-
+    capy_driver.scroll_to_element(:name, 'Buttons', direction: :up)
     capy_driver.swipe({start_x: 100, start_y: 500, end_x: 100, end_y: 200})
     Capybara.current_session.driver.appium_driver.find_element(:name, 'Text Fields').click
 
