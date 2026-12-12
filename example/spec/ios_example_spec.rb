@@ -14,9 +14,8 @@ describe 'UICatalog smoke test' do
 
     # Call appium driver's methods
     Capybara.current_session.driver.appium_driver.find_element(:name, 'Buttons').click
-    Capybara.current_session.driver.appium_driver.wait do
-      expect(capy_driver.find_custom(:class_name, 'XCUIElementTypeButton').size).to be 8
-    end
+    Capybara.current_session.find(:name, 'X Button')
+    expect(capy_driver.find_custom(:class_name, 'XCUIElementTypeButton').size).to eq(8)
 
     # Get Appium::Capybara::Node elements
     expect(capy_driver.find_custom(:name, 'X Button')[0].name).to eq('X Button')
@@ -25,6 +24,12 @@ describe 'UICatalog smoke test' do
     expect(e.find(:class, 'XCUIElementTypeButton').text).to eq('UIKitCatalog')
 
     Capybara.current_session.driver.appium_driver.back
+
+    capy_driver.scroll_down
+    expect(Capybara.current_session.has_selector?(:name, 'Text Fields', visible: true)).to be true
+
+    capy_driver.scroll_up
+    expect(Capybara.current_session.has_selector?(:name, 'Buttons', visible: true)).to be true
 
     capy_driver.swipe({start_x: 100, start_y: 500, end_x: 100, end_y: 200})
     Capybara.current_session.driver.appium_driver.find_element(:name, 'Text Fields').click

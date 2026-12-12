@@ -15,12 +15,12 @@ concurrency:
 jobs:
   test:
 
-    runs-on: macos-14
+    runs-on: macos-26
 
     env:
-      PLATFORM_VERSION: '17.4'
-      XCODE_VERSION: '15.3'
-      DEVICE_NAME: iPhone 15 Plus
+      PLATFORM_VERSION: '26.5'
+      XCODE_VERSION: '26.5'
+      DEVICE_NAME: iPhone 17
 
     steps:
     - uses: actions/checkout@v3
@@ -38,7 +38,7 @@ jobs:
 
     - uses: futureware-tech/simulator-action@v3
       with:
-        # https://github.com/actions/runner-images/blob/main/images/macos/macos-14-arm64-Readme.md
+        # https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md
         model: ${{ env.DEVICE_NAME }}
         os_version: ${{ env.PLATFORM_VERSION }}
 
