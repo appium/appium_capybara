@@ -46,9 +46,8 @@ module Appium::Capybara
 
     # override
     def reset!
-      # invoking the browser method after the browser has closed will cause it to relaunch
-      # use @appium_driver to avoid the relaunch.
-      @appium_driver.reset if @appium_driver
+      # Re-create a new session.
+      @appium_driver&.restart
     end
 
     # @deprecated This method is being removed
@@ -71,29 +70,23 @@ module Appium::Capybara
     # new
     def scroll_up
       window = appium_driver.window_rect
-
-      action_builder = appium_driver.action
-      input = action_builder.pointer_inputs[0]
-      action_builder
-        .move_to_location(window.width / 2, window.height / 10)
-        .pointer_down(:left)
-        .move_to_location(window.width / 2, window.height * 8 / 10)
-        .release
-        .perform
+      swipe(
+        start_x: window.width / 2,
+        start_y: window.height / 10,
+        end_x: window.width / 2,
+        end_y: window.height * 8 / 10
+      )
     end
 
     # new
     def scroll_down
       window = appium_driver.window_rect
-
-      action_builder = appium_driver.action
-      input = action_builder.pointer_inputs[0]
-      action_builder
-        .move_to_location(window.width / 2, window.height * 8 / 10)
-        .pointer_down(:left)
-        .move_to_location(window.width / 2, window.height / 10)
-        .release
-        .perform
+      swipe(
+        start_x: window.width / 2,
+        start_y: window.height * 8 / 10,
+        end_x: window.width / 2,
+        end_y: window.height / 10
+      )
     end
 
     # new
@@ -109,9 +102,9 @@ module Appium::Capybara
       action_builder
         .move_to_location(start_x, start_y)
         .pointer_down(:left)
-        .pause(input, duration / 1000)
+        .pause(device: input, duration: duration / 1000)
         .move_to_location(end_x, end_y)
-        .pause(input, 1)
+        .pause(device: input, duration: 1)
         .release
         .perform
     end

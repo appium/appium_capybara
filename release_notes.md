@@ -1,3 +1,72 @@
+#### v3.2.0 2025-01-25
+
+- [037f19a](https://github.com/appium/appium_capybara/commit/037f19a6c87e7da9b80a60866f37dfe01e4a3cdd) Release 3.2.0
+- [208ac0e](https://github.com/appium/appium_capybara/commit/208ac0ebf1e1a714d4b8c5256e76d8ee6aab35a8) feat: bump mini ruby version by following selenium
+
+
+#### v3.1.2 2024-07-23
+
+- [ea74429](https://github.com/appium/appium_capybara/commit/ea74429e86e01be1688cf0250c25f90e2388c789) Release 3.1.2
+- [d214184](https://github.com/appium/appium_capybara/commit/d214184a35227a29cdf6b8e6f7e8cd745506ba4a) fix: replace reset with restart as similar behavior, fix inspect to respect super (#78)
+
+
+#### v3.1.1 2024-07-20
+
+- [b282393](https://github.com/appium/appium_capybara/commit/b28239336dbd2ba0c2ad5b5089b4c9666485b589) Release 3.1.1
+- [34f8aa0](https://github.com/appium/appium_capybara/commit/34f8aa0c97f99ace1ab8ee291096ac1fafa9154f) chore: tune method definitions and test code (#75)
+- [8b397c9](https://github.com/appium/appium_capybara/commit/8b397c904651c5c424b186f0bae247ee9907d2d8) docs: tweak the release note
+
+
+#### v3.1.0 2024-07-20
+
+- [20bb106](https://github.com/appium/appium_capybara/commit/20bb10687dbfe4ad634699948af0628793009cec) Release 3.1.0
+- [62baa84](https://github.com/appium/appium_capybara/commit/62baa848a17a7c92b12a5ac2ba885703dd5b81a7) feat: bump the minimal appium_lib version and modify the upper (#74)
+
+
+#### v3.0.0 2024-04-27
+
+- [4e25275](https://github.com/appium/appium_capybara/commit/4e25275f35bd934b52daf58e60237fe43577aa3f) Release 3.0.0
+- [00014d6](https://github.com/appium/appium_capybara/commit/00014d6c37ec6279f924715371c82d9716fd4598) chore: bump Ruby min version (#72)
+
+
+#### v2.1.1 2024-04-27
+
+- [c1fd8b6](https://github.com/appium/appium_capybara/commit/c1fd8b637a1cc74838eca0151be0250ba9445043) Release 2.1.1
+- [f31edf5](https://github.com/appium/appium_capybara/commit/f31edf540e7117bd24432e6ae0002803d41f5375) chore: bump thor to avoid ruby v3 issue
+
+
+#### v2.1.0 2022-11-13
+
+- [2c5362f](https://github.com/appium/appium_capybara/commit/2c5362f95bdb71af717d1ffeb89841bfa7775ef2) Release 2.1.0
+- [b200990](https://github.com/appium/appium_capybara/commit/b2009905b0901b081a453a31151a1b4929d692f2) chore: fix required ruby version to match with the base appium_lib (#71)
+
+
+#### v2.0.2 2022-11-13
+
+- [1145db9](https://github.com/appium/appium_capybara/commit/1145db93010c2cfbcf3a14faeb3dfac03a058e4a) Release 2.0.2
+- [0058aa4](https://github.com/appium/appium_capybara/commit/0058aa4d4efec6e60d45d32e2963b0a7f6fdeccd) chore: remove appium.txt (#70)
+- [07b9ef1](https://github.com/appium/appium_capybara/commit/07b9ef109728efb5d173e3d6b47353eba53306e6) Revert "fix: add webdrivererror handler instead of calling just name (#66)" (#69)
+- [df9fef9](https://github.com/appium/appium_capybara/commit/df9fef9cb2bf081f789945120c81f9c554d3dbd5) ci: fix bundle command (#67)
+- [47e5734](https://github.com/appium/appium_capybara/commit/47e5734815a8aa9ff715cd60c2fa2d5f61357426) ci: run example scenario as a quick test
+
+
+#### v2.0.1 2022-11-12
+
+- [5704c96](https://github.com/appium/appium_capybara/commit/5704c968c4f205898020d4496f65e971ac808c11) Release 2.0.1
+- [4072558](https://github.com/appium/appium_capybara/commit/4072558be376c69cb4e7b84e21967c0957403a56) fix: add webdrivererror handler instead of calling just name (#66)
+- [37f10b8](https://github.com/appium/appium_capybara/commit/37f10b8da484625de9d4c0377dd503eae13e89bd) update release_notes (#64)
+- [7303687](https://github.com/appium/appium_capybara/commit/7303687fd93b109f112e1ac4bcd37cdcacb8be30) fix Capybara::Node::Element.inspect (#62)
+
+
+#### v2.0.0 2021-11-11
+
+- [503a8d5](https://github.com/appium/appium_capybara/commit/503a8d5bfbc058257a4352fb68a841b1c4628f62) chore: bump version
+- [2db4ab7](https://github.com/appium/appium_capybara/commit/2db4ab76b1af74cfa9967ec218aac3b627f0f4e2) chore: tweak appium_lib version
+- [2569793](https://github.com/appium/appium_capybara/commit/2569793b713eeeb8a677bdd8269c26dd3cb0bc5c) chore: bump version to rc2
+- [90b5b57](https://github.com/appium/appium_capybara/commit/90b5b57139ce60c7971b285019a3b26aa5f70547) chore: bump appium_lib to rc5
+- [0d30dde](https://github.com/appium/appium_capybara/commit/0d30dde8a8548f7c933270958b5cf3ca5978ba6a) chore: bump base ruby_lib ver to 12 rc, bump version (#60)
+
+
 #### v1.10.0 2019-11-23
 
 - [2a0a739](https://github.com/appium/appium_capybara/commit/2a0a739685b571ab8d54655f924ed078c45d3bbe) Release 1.10.0

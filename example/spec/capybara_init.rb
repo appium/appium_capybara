@@ -4,15 +4,18 @@ require 'capybara/rspec'
 require 'appium_capybara'
 require 'site_prism'
 
-caps = Appium.load_appium_txt file: File.expand_path('./', 'appium.txt'), verbose: true
-
-url = 'http://localhost:4723/wd/hub'.freeze
-
 Capybara.register_driver(:appium) do |app|
-  all_options = caps.merge(appium_lib: { server_url: url }, global_driver: false)
-  puts all_options.inspect
-
-  Appium::Capybara::Driver.new app, **all_options
+  Appium::Capybara::Driver.new app, capabilities: {
+      'platformName' => 'ios',
+      'platformVersion' => ENV['PLATFORM_VERSION'] || '17.4',
+      'appium:deviceName' => ENV['DEVICE_NAME'] || 'iPhone 15 Plus',
+      'appium:automationName' => 'xcuitest',
+      'appium:app' => File.expand_path('UICatalog.app.zip'),
+      'appium:wdaLaunchTimeout' => 600_000,
+      'appium:simulatorStartupTimeout' => 600_000
+    },
+    appium_lib: { server_url: 'http://localhost:4723' },
+    global_driver: false
 end
 
 Capybara.default_driver = :appium
