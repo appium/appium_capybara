@@ -72,7 +72,7 @@ module Appium::Capybara
       window = appium_driver.window_rect
       swipe(
         start_x: window.width / 2,
-        start_y: window.height / 10,
+        start_y: window.height / 4,
         end_x: window.width / 2,
         end_y: window.height * 8 / 10
       )
@@ -89,6 +89,31 @@ module Appium::Capybara
       )
     end
 
+    # Return the first visible matching node, scrolling up or down as needed.
+    def scroll_to_element(finder, locator, direction: :down, max_scrolls: 10)
+      raise ArgumentError, 'direction must be :up or :down' unless [:up, :down].include?(direction)
+      unless max_scrolls.is_a?(Integer) && max_scrolls >= 0
+        raise ArgumentError, 'max_scrolls must be a non-negative integer'
+      end
+
+      0.upto(max_scrolls) do |count|
+        node = find_custom(finder, locator).find do |candidate|
+          begin
+            candidate.visible?
+          rescue Selenium::WebDriver::Error::StaleElementReferenceError
+            false
+          end
+        end
+        return node if node
+        break if count == max_scrolls
+
+        direction == :down ? scroll_down : scroll_up
+      end
+
+      raise ::Capybara::ElementNotFound,
+            "No visible element matching #{finder} #{locator.inspect} after #{max_scrolls} scrolls #{direction}"
+    end
+
     # new
     def swipe(opts)
       start_x = opts.fetch :start_x, 0
@@ -102,8 +127,7 @@ module Appium::Capybara
       action_builder
         .move_to_location(start_x, start_y)
         .pointer_down(:left)
-        .pause(device: input, duration: duration / 1000)
-        .move_to_location(end_x, end_y)
+        .move_to_location(end_x, end_y, duration: duration / 1000.0)
         .pause(device: input, duration: 1)
         .release
         .perform
